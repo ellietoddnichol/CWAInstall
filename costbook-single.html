@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CostBook Pro - Division 10 Estimator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    #app-container {
+      width: 100%;
+      height: 100vh;
+      border: none;
+    }
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-size: 18px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading">Loading CostBook Pro...</div>
+  <iframe 
+    id="app-container"
+    src="http://localhost:5000/index.html"
+    frameborder="0"
+    allowfullscreen
+    style="display: none;"
+    onload="document.getElementById('loading').style.display='none'; this.style.display='block';"
+  ></iframe>
+  
+  <script>
+    // Fallback if iframe fails to load
+    setTimeout(function() {
+      const iframe = document.getElementById('app-container');
+      const loading = document.getElementById('loading');
+      if (iframe.style.display === 'none') {
+        loading.innerHTML = 'Failed to load app. Please check the hosting URL.';
+        loading.style.color = '#d32f2f';
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
